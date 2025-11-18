@@ -1,10 +1,12 @@
 package com.luisp.myapplication.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -21,12 +23,10 @@ data class BottomNavItem(
 
 private val items = listOf(
     BottomNavItem(TabRoute.STUDENTS.route, Icons.Default.Group, "Estudiantes"),
-    BottomNavItem(TabRoute.ANALYSIS.route, Icons.Default.Analytics, "Análisis")
+    BottomNavItem(TabRoute.ANALYSIS.route, Icons.Default.Analytics, "Analisis")
 )
 
-/**
- * Contenedor principal que maneja la barra de pestañas (Tab Bar).
- */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
@@ -38,13 +38,13 @@ fun MainScreen() {
 
                 items.forEach { screen ->
                     val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
+
                     NavigationBarItem(
-                        icon = { Icon(screen.icon, contentDescription = screen.label) },
+                        icon = { },
                         label = { Text(screen.label) },
                         selected = isSelected,
                         onClick = {
                             navController.navigate(screen.route) {
-                                // Pop up para la pantalla de inicio y evitar duplicados
                                 popUpTo(navController.graph.findStartDestination().id) {
                                     saveState = true
                                 }
@@ -57,7 +57,9 @@ fun MainScreen() {
             }
         }
     ) { innerPadding ->
-        // AppNavHost maneja la navegación del contenido de las pestañas
-        AppNavHost(navController = navController)
+        AppNavHost(
+            navController = navController,
+            modifier = Modifier.padding(innerPadding)
+        )
     }
 }

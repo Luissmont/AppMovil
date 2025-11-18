@@ -8,38 +8,34 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.luisp.myapplication.data.Student
 import java.text.DecimalFormat
-
-import androidx.compose.material3.ExperimentalMaterial3Api
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AnalysisScreen(viewModel: AnalysisViewModel) {
     val state by viewModel.uiState.collectAsState()
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Análisis de Estudiantes") }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("Analisis de Datos") }) }) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 16.dp),
-            contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp)
+                .padding(horizontal = 8.dp),
+            contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp)
         ) {
             item {
                 SummaryCard(
                     average = state.averageScore,
                     lagStudent = state.biggestLagStudent
                 )
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    "Top 3 Estudiantes por Grupo",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    "Top 3 Insanos del Grupo",
+                    style = MaterialTheme.typography.titleLarge
                 )
-                Divider(Modifier.padding(vertical = 8.dp))
+                Divider(Modifier.padding(vertical = 4.dp))
             }
 
             state.top3ByGroup.forEach { (group, topStudents) ->
@@ -48,16 +44,16 @@ fun AnalysisScreen(viewModel: AnalysisViewModel) {
                         "GRUPO: $group",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
+                        modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
                     )
                 }
                 items(topStudents, key = { it.id }) { student ->
                     TopStudentItem(student = student)
                     if (topStudents.last() != student) {
-                        Divider(Modifier.padding(start = 16.dp))
+                        Divider(Modifier.padding(start = 8.dp))
                     }
                 }
-                item { Spacer(modifier = Modifier.height(12.dp)) }
+                item { Spacer(modifier = Modifier.height(8.dp)) }
             }
         }
     }
@@ -66,28 +62,29 @@ fun AnalysisScreen(viewModel: AnalysisViewModel) {
 @Composable
 fun SummaryCard(average: Double, lagStudent: Student?) {
     val df = DecimalFormat("#.##")
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-        Column(Modifier.padding(16.dp)) {
-            // 1. Cálculo de promedios
-            Text("Promedio General de Puntaje:", style = MaterialTheme.typography.titleMedium)
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        tonalElevation = 0.dp
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Text("Promedio General:", style = MaterialTheme.typography.titleMedium)
             Text(
                 df.format(average),
                 style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            Text("Estudiante con Mayor Rezago:", style = MaterialTheme.typography.titleMedium)
+            Text("Mas Burro:", style = MaterialTheme.typography.titleMedium)
             if (lagStudent != null) {
                 Text(
                     text = "${lagStudent.name} ${lagStudent.lastName}",
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.bodyLarge
                 )
-                Text("Puntaje más bajo: ${lagStudent.score}", style = MaterialTheme.typography.bodyMedium)
+                Text("Puntaje mas bajo: ${lagStudent.score}", style = MaterialTheme.typography.bodyMedium)
             } else {
-                Text("No hay suficientes datos para el análisis.", style = MaterialTheme.typography.bodyMedium)
+                Text("No hay suficientes datos.", style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -98,7 +95,7 @@ fun TopStudentItem(student: Student) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = 4.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
         Text(
@@ -108,7 +105,6 @@ fun TopStudentItem(student: Student) {
         )
         Text(
             text = "Puntaje: ${student.score}",
-            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.secondary
         )
     }

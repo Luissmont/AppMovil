@@ -62,7 +62,6 @@ fun AddEditScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Campos de texto simplificados
             InputField(label = "Nombre", value = student.name, onValueChange = { student = student.copy(name = it) })
             InputField(label = "Apellidos", value = student.lastName, onValueChange = { student = student.copy(lastName = it) })
             InputField(label = "Grado", value = student.grade, onValueChange = { student = student.copy(grade = it) })
